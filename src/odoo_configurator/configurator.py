@@ -181,6 +181,8 @@ class Configurator:
 
             for script_file in script_files:
                 parsed_script = get_config_from_files([script_file])
+                if not parsed_script:
+                    continue
                 if parsed_script.get('title'):
                     parsed_script['title'] = '%s : %s' % (os.path.basename(script_file),
                                                           parsed_script.get('title'))
